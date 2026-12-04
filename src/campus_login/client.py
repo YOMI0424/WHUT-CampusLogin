@@ -1,4 +1,5 @@
 import requests
+import argparse
 
 from campus_login.config import (
     CSRF_URL,

@@ -21,3 +21,16 @@ def load_credentials() -> tuple[str, str] | None:
         return None
 
     return credentials.username, credentials.password
+
+
+def clear_credentials() -> bool:
+    credentials = load_credentials()
+
+    if credentials is None:
+        return False
+
+    username, _ = credentials
+
+    keyring.delete_password(SERVICE_NAME, username)
+
+    return True
