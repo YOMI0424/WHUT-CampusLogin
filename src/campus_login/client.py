@@ -1,10 +1,14 @@
 
 import requests
 
-BASE_URL = "http://172.30.21.100/api"
-LOGIN_URL = f"{BASE_URL}/account/login"
-CSRF_URL = f"{BASE_URL}/csrf-token"
-TIMEOUT = 10
+import requests
+
+from campus_login.config import (
+    LOGIN_URL,
+    CSRF_URL,
+    TIMEOUT,
+    NAS_ID,
+)
 
 
 def get_csrf_token(session: requests.Session) -> str:
@@ -23,7 +27,7 @@ def login(username: str, password: str) -> bool:
         "username": username,
         "password": password,
         "switchip": "",
-        "nasId": "52",
+        "nasId": NAS_ID,
         "userIpv4": "",
         "userMac": "",
         "captcha": "",
