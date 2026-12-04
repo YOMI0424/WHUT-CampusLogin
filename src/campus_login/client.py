@@ -1,13 +1,10 @@
-
-import requests
-
 import requests
 
 from campus_login.config import (
-    LOGIN_URL,
     CSRF_URL,
-    TIMEOUT,
+    LOGIN_URL,
     NAS_ID,
+    TIMEOUT,
 )
 
 
