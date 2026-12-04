@@ -1,5 +1,6 @@
 import requests
 import argparse
+from campus_login.exceptions import ProtocolError
 
 from campus_login.config import (
     CSRF_URL,
@@ -17,7 +18,17 @@ def get_csrf_token(session: requests.Session) -> str:
 
     response.raise_for_status()
 
-    return response.json()["csrf_token"]
+    result = response.json()
+
+    if not isinstance(result, dict):
+        raise ProtocolError("Token 响应格式错误")
+
+    token = result.get("csrf_token")
+
+    if not isinstance(token, str) or not token:
+        raise ProtocolError("服务器未返回有效的 CSRF Token")
+    
+    return token
 
 
 def login(username: str, password: str) -> bool:
@@ -33,11 +44,8 @@ def login(username: str, password: str) -> bool:
     }
 
     with requests.Session() as session:
-        print("正在获取 CSRF Token...")
-
         csrf_token = get_csrf_token(session)
 
-        print("已获取 CSRF Token")
         print("当前 Cookie 数量：", len(session.cookies))
 
         headers = {
@@ -55,15 +63,11 @@ def login(username: str, password: str) -> bool:
 
         print("HTTP 状态码：", response.status_code)
 
-        if response.status_code == 400:
-            result = response.json()
-            print("错误信息：", result.get("error"))
-
         response.raise_for_status()
 
         result = response.json()
 
-        print("业务状态码：", result.get("code"))
-        print("认证信息：", result.get("authMsg"))
+        if not isinstance(result, dict) or "code" not in result:
+            raise ProtocolError("登录响应格式错误")
 
         return result.get("code") == 0
