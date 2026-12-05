@@ -48,6 +48,7 @@ def test_first_login_success(monkeypatch, capsys):
     assert "本地凭据已保存" in captured.out
     assert "登录成功" in captured.out
 
+
 def test_first_login_failure(monkeypatch, capsys):
     mock_args = Mock(
         return_value=argparse.Namespace(
@@ -90,4 +91,3 @@ def test_first_login_failure(monkeypatch, capsys):
     captured = capsys.readouterr()
 
     assert "登录失败" in captured.out
-
