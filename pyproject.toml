@@ -21,6 +21,10 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
+    "build>=1.6.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/campus_login"]
