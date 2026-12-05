@@ -1,18 +1,36 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
 
+# Virtual environment
+.venv/
+
+# Test and lint cache
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
 
+# Build artifacts
 build/
 dist/
 dist-exe/
-*.spec
+*.egg-info/
 
+# Local configuration
 .env
+.env.*
+!.env.example
 config.local.json
+
+# Logs
 logs/
 *.log
 
-check.ps1
+# IDE
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
