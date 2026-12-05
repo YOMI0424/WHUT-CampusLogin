@@ -1,5 +1,5 @@
 import requests
-import argparse
+import logging
 from campus_login.exceptions import ProtocolError
 
 from campus_login.config import (
@@ -9,6 +9,7 @@ from campus_login.config import (
     TIMEOUT,
 )
 
+logger = logging.getLogger(__name__)
 
 def get_csrf_token(session: requests.Session) -> str:
     response = session.get(
@@ -44,15 +45,17 @@ def login(username: str, password: str) -> bool:
     }
 
     with requests.Session() as session:
+        logger.info("开始执行校园网认证")
         csrf_token = get_csrf_token(session)
 
-        print("当前 Cookie 数量：", len(session.cookies))
+        logger.debug("获取CSRF Token成功")
+        logger.debug("当前 Cookie 数量：%d", len(session.cookies))
 
         headers = {
             "X-CSRF-Token": csrf_token,
         }
 
-        print("正在发送登录请求...")
+        logger.info("正在发送登录请求")
 
         response = session.post(
             LOGIN_URL,
@@ -61,7 +64,7 @@ def login(username: str, password: str) -> bool:
             timeout=TIMEOUT,
         )
 
-        print("HTTP 状态码：", response.status_code)
+        logger.info("HTTP 状态码：%d", response.status_code)
 
         response.raise_for_status()
 
