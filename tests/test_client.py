@@ -1,8 +1,9 @@
-from unittest.mock import Mock
+from unittest.mock import MagicMock, Mock
 
 import pytest
 import requests
 
+from campus_login import client
 from campus_login.client import get_csrf_token
 from campus_login.config import CSRF_URL, TIMEOUT
 from campus_login.exceptions import ProtocolError
@@ -65,3 +66,71 @@ def test_get_csrf_token_timeout():
         CSRF_URL,
         timeout=TIMEOUT,
     )
+
+
+def test_login_success(monkeypatch):
+    response = Mock(spec=requests.Response)
+    response.status_code = 200
+    response.json.return_value = {"code": 0}
+
+    session = MagicMock()
+    session.__enter__.return_value = session
+    session.post.return_value = response
+
+    mock_session = Mock(return_value=session)
+
+    monkeypatch.setattr(
+        client.requests,
+        "Session",
+        mock_session,
+    )
+
+    mock_get_token = Mock(return_value="test-token")
+
+    monkeypatch.setattr(
+        client,
+        "get_csrf_token",
+        mock_get_token,
+    )
+
+    assert client.login("test_user", "test_password") is True
+
+    mock_get_token.assert_called_once_with(session)
+
+    session.post.assert_called_once()
+
+    response.raise_for_status.assert_called_once()
+
+
+def test_login_failure(monkeypatch):
+    response = Mock(spec=requests.Response)
+    response.status_code = 200
+    response.json.return_value = {"code": 1}
+
+    session = MagicMock()
+    session.__enter__.return_value = session
+    session.post.return_value = response
+
+    mock_session = Mock(return_value=session)
+
+    monkeypatch.setattr(
+        client.requests,
+        "Session",
+        mock_session,
+    )
+
+    mock_get_token = Mock(return_value="test-token")
+
+    monkeypatch.setattr(
+        client,
+        "get_csrf_token",
+        mock_get_token,
+    )
+
+    assert client.login("test_user", "test_password") is False
+
+    mock_get_token.assert_called_once_with(session)
+
+    session.post.assert_called_once()
+
+    response.raise_for_status.assert_called_once()

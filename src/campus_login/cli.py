@@ -75,10 +75,10 @@ def run() -> None:
             else:
                 print("本地凭据已保存")
         #  4：显示登录结果
-        print("登录成功！")
+        print("登录成功!")
         logger.info("校园网登录成功!")
     else:
-        print("登录失败！")
+        print("登录失败!")
         logger.warning("校园网登录失败!")
 
 
