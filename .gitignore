@@ -1,10 +1,18 @@
-# Python-generated files
+.venv/
 __pycache__/
-*.py[oc]
+*.py[cod]
+
+.pytest_cache/
+.ruff_cache/
+
 build/
 dist/
-wheels/
-*.egg-info
+dist-exe/
+*.spec
 
-# Virtual environments
-.venv
+.env
+config.local.json
+logs/
+*.log
+
+check.ps1
