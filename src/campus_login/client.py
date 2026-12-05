@@ -1,6 +1,6 @@
-import requests
 import logging
-from campus_login.exceptions import ProtocolError
+
+import requests
 
 from campus_login.config import (
     CSRF_URL,
@@ -8,8 +8,10 @@ from campus_login.config import (
     NAS_ID,
     TIMEOUT,
 )
+from campus_login.exceptions import ProtocolError
 
 logger = logging.getLogger(__name__)
+
 
 def get_csrf_token(session: requests.Session) -> str:
     response = session.get(
@@ -28,7 +30,7 @@ def get_csrf_token(session: requests.Session) -> str:
 
     if not isinstance(token, str) or not token:
         raise ProtocolError("服务器未返回有效的 CSRF Token")
-    
+
     return token
 
 

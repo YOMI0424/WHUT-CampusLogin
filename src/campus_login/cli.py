@@ -1,24 +1,24 @@
-import requests
 import argparse
 import logging
-from keyring.errors import KeyringError
-from campus_login.exceptions import ProtocolError
 from getpass import getpass
-from campus_login.log_config import setup_logging
+
+import requests
+from keyring.errors import KeyringError
 
 from campus_login.client import login
 from campus_login.credentials import (
+    clear_credentials,
     load_credentials,
     save_credentials,
-    clear_credentials,
 )
+from campus_login.exceptions import ProtocolError
+from campus_login.log_config import setup_logging
 
 logger = logging.getLogger(__name__)
 
+
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="CampusLogin 校园网自动登录工具"
-    )
+    parser = argparse.ArgumentParser(description="CampusLogin 校园网自动登录工具")
 
     group = parser.add_mutually_exclusive_group()
 
@@ -47,7 +47,7 @@ def run() -> None:
             print("已删除账号密码")
         else:
             print("没有已保存的凭据")
-        return None
+        return
     credentials = load_credentials()
 
     #  2：如果 args.configure 为 True
@@ -65,7 +65,7 @@ def run() -> None:
     #  3：调用 login 函数
     # 登录成功后，如果使用的是新输入的凭据
     # 则保存凭据
-    if login(username,password):
+    if login(username, password):
         if need_input:
             try:
                 save_credentials(username, password)
@@ -74,7 +74,7 @@ def run() -> None:
                 logger.warning("本地凭据保存失败")
             else:
                 print("本地凭据已保存")
-    #  4：显示登录结果
+        #  4：显示登录结果
         print("登录成功！")
         logger.info("校园网登录成功!")
     else:
